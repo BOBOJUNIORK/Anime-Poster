@@ -1,0 +1,16 @@
+# ── Telegram ─────────────────────────────────────────────────
+pyrofork==2.3.69
+# Accélération C du chiffrement MTProto (envois plus rapides).
+# Pas de roue au-delà de Python 3.12 : le bot marche sans, en plus lent.
+TgCrypto>=1.2.5,<2; python_version < "3.13"
+
+# ── Base de données ──────────────────────────────────────────
+aiosqlite>=0.20
+
+# ── Images (planche numérotée, mise aux normes Telegram) ─────
+Pillow>=10.0
+
+# ── Runtime ──────────────────────────────────────────────────
+python-dotenv>=1.0,<2
+# Boucle d'événements plus rapide (absent sous Windows, le bot s'en passe).
+uvloop>=0.19; sys_platform != "win32"

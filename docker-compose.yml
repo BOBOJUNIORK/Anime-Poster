@@ -1,0 +1,13 @@
+services:
+  visuelbot:
+    build: .
+    container_name: visuelbot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /app/data
+      DOWNLOAD_DIR: /app/downloads
+    volumes:
+      - ./data:/app/data            # base de données, session, journal
+    tmpfs:
+      - /app/downloads              # fichiers de travail, supprimés à chaque arrêt
